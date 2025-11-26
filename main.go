@@ -20,7 +20,8 @@ func main() {
     // Connect to MySQL server (no DB yet)
 	user := os.Getenv("MYSQL_USER")
     pass := os.Getenv("MYSQL_PASSWORD")
-	dsn := fmt.Sprintf("%s:%s@tcp(mysql:3306)/", user, pass)
+    host := os.Getenv("MYSQL_HOST")
+	dsn := fmt.Sprintf("%s:%s@tcp(%s:3306)/", user, pass, host)
 	tmpDB, err := connectWithRetry(dsn, 10)
 	if err != nil {
 		log.Fatal(err)
@@ -35,7 +36,7 @@ func main() {
     fmt.Println("Database created or already exists")
 
     // Connect to bookstore DB and assign to global db
-    dsnBookstore := fmt.Sprintf("%s:%s@tcp(mysql:3306)/bookstore", user, pass)
+    dsnBookstore := fmt.Sprintf("%s:%s@tcp(%s:3306)/bookstore", user, pass,host)
     db, err = connectWithRetry(dsnBookstore,10)
     if err != nil {
         log.Fatal(err)
