@@ -1,0 +1,40 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: backend
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: backend
+  template:
+    metadata:
+      labels:
+        app: backend
+    spec:
+      containers:
+        - name: backend
+          image: sidharth3006/bookstore:latest   # use actual tag from Docker Hub
+          ports:
+            - containerPort: 8080
+          env:
+            - name: MYSQL_USER
+              value: root
+            - name: MYSQL_PASSWORD
+              value: Saksham11
+            - name: MYSQL_HOST
+              value: mysql
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: backend
+spec:
+  type: NodePort
+  selector:
+    app: backend
+  ports:
+    - port: 8080        # Service port
+      targetPort: 8080  # Pod port
+      nodePort: 30001   # External port (browser will use this)
+
